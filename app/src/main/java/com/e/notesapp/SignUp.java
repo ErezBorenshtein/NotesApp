@@ -2,9 +2,11 @@ package com.e.notesapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -46,18 +48,20 @@ public class SignUp extends AppCompatActivity {
         String name = etName.getText().toString();
         String email = etSignupEmail.getText().toString();
         String password = etSignupPassword.getText().toString();
-        HashMap<Integer,String> user = new HashMap<Integer,String>((Integer)auth.getCurrentUser(),name);
-        if(name == null || email == null || password == null){
-
+        //HashMap<String,String> user = new HashMap<Integer,String>();
+        if(name.isEmpty() || email.isEmpty() || password.isEmpty()){
+            Toast.makeText(this, "name or email or password is empty", Toast.LENGTH_SHORT).show();
+            return;
         }
 
         auth.createUserWithEmailAndPassword(email, password)
                 .addOnSuccessListener(authResult -> {
                     Intent intent = new Intent(SignUp.this, MainActivity.class);
-                    intent.putExtra("name", name);
+                    //intent.putExtra("name", name);
                     startActivity(intent);
                 })
                 .addOnFailureListener(e->{
+                    Log.d("E","Somthing went wrong");
                 });
     }
 }
