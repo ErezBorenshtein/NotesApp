@@ -29,7 +29,7 @@ public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteViewHolder
     @NonNull
     @Override
     public NoteViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.note, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.activity_note, parent, false);
         return new NoteViewHolder(view);
     }
 
@@ -40,8 +40,14 @@ public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteViewHolder
         holder.contentTextView.setText(currentNote.getText());
 
         SimpleDateFormat formatter = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
-        String dateString = formatter.format(new Date(currentNote.getTime().toString()));
-        holder.timestampTextView.setText(dateString);
+
+        if (currentNote.getTime() != null) {
+            // ✅ Convert Firebase Timestamp → java.util.Date properly
+            holder.timestampTextView.setText(formatter.format(currentNote.getTime().toDate()));
+        } else {
+            // Fallback (older docs or mismatched writes)
+            holder.timestampTextView.setText("—");
+        }
 
         holder.deleteButton.setOnClickListener(v -> {
             if (deleteListener != null) {
@@ -52,6 +58,7 @@ public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteViewHolder
             }
         });
     }
+
 
     @Override
     public int getItemCount() {

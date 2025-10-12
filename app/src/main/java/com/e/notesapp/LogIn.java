@@ -34,21 +34,12 @@ public class LogIn extends AppCompatActivity {
         btnLogIn = findViewById(R.id.btnLogin);
         tvNoAccount = findViewById(R.id.tvNoAccount);
 
-        /*auth.createUserWithEmailAndPassword("e@gmail.com","qwertyu")
-                .addOnSuccessListener(authResult -> {
-
-                })
-                .addOnFailureListener(e->{
-
-
-                });
-        FirebaseUser user = auth.getCurrentUser();
         auth.signOut();
-        */
 
         if(auth.getCurrentUser() != null){
             Intent intent = new Intent(LogIn.this, MainActivity.class);
             startActivity(intent);
+            finish();
         }
 
         btnLogIn.setOnClickListener(v -> {
@@ -58,6 +49,7 @@ public class LogIn extends AppCompatActivity {
         tvNoAccount.setOnClickListener(view -> {
             Intent intent = new Intent(LogIn.this, SignUp.class);
             startActivity(intent);
+            finish();
         });
 
 
@@ -71,6 +63,7 @@ public class LogIn extends AppCompatActivity {
                 .addOnSuccessListener(authResult -> {
                     Intent intent = new Intent(LogIn.this, MainActivity.class);
                     startActivity(intent);
+                    finish();
                 })
                 .addOnFailureListener(e -> {
                     Toast.makeText(LogIn.this, "Log in failed: " + e.getMessage(), Toast.LENGTH_LONG).show();

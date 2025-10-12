@@ -42,13 +42,21 @@ public class SignUp extends AppCompatActivity {
         btnSignup.setOnClickListener(v -> {
             signUp();
         });
+
+        tvHaveAccount.setOnClickListener(view -> {
+            Intent intent = new Intent(SignUp.this, LogIn.class);
+            startActivity(intent);
+            finish();
+        });
     }
 
     public void signUp() {
         String name = etName.getText().toString();
         String email = etSignupEmail.getText().toString();
         String password = etSignupPassword.getText().toString();
-        //HashMap<String,String> user = new HashMap<Integer,String>();
+
+        HashMap<String, Object> user = new HashMap<>();
+        user.put("name", name);
         if(name.isEmpty() || email.isEmpty() || password.isEmpty()){
             Toast.makeText(this, "name or email or password is empty", Toast.LENGTH_SHORT).show();
             return;
@@ -58,10 +66,23 @@ public class SignUp extends AppCompatActivity {
                 .addOnSuccessListener(authResult -> {
                     Intent intent = new Intent(SignUp.this, MainActivity.class);
                     //intent.putExtra("name", name);
+                    Toast.makeText(this, auth.getUid(), Toast.LENGTH_SHORT).show();
+                    DB.collection("Notes")
+                            .document(auth.getUid())
+                            .set(user)
+                            .addOnSuccessListener(unused -> {
+                                Log.d("Erezs","User created successfully");
+                                Toast.makeText(this, "User created successfully", Toast.LENGTH_SHORT).show();
+                            })
+                            .addOnFailureListener(e->{
+                                Log.d("Erezs","Somthing went wrong");
+                            });
+
                     startActivity(intent);
+                    finish();
                 })
                 .addOnFailureListener(e->{
-                    Log.d("E","Somthing went wrong");
+                    Log.d("E","Somthing went wrong2");
                 });
     }
 }
